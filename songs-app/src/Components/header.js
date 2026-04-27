@@ -1,14 +1,11 @@
-import React, {Component} from "react";
+import React from "react";
 
-class Header extends Component{
-   
-    render(){
+const Header = () => {
         return (
             <header>
-                <h1>{this.props.appName}</h1>
+                <h1>Songs </h1>
             </header>
         )
-    }
-}
+    };
 
 export default Header;

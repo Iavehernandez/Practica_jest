@@ -32,6 +32,17 @@ img{
   margin: 0 auto;
 }
 
+.search-results{
+  border: 1px solid white;
+  color: white;
+  padding: 10px;
+}
+.library{
+  border: 1px solid white;
+  padding: 10px;
+  color: white;
+  margin-top: 10px;;
+}
 
 
 /*.App {

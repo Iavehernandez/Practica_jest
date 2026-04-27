@@ -1,24 +1,41 @@
-import React, {Component} from "react";
+import React, { useEffect, useState } from "react";
 import './App.css';
 import Header from './Components/header';
-import Songs from './Components/songs';
+import SearchResults from "./Components/results ";
+import Library from "./Components/library";
 
-class App extends Component {
 
-  componentDidMount(){
-    console.log("La app se ha cargado completamente");
+
+const App = () => {
+
+  const [searchResults, setSearchResults] = useState([
+    {title: "Imagine", artist: "John Lennon"},
+    {title: "As it Was", artist: "Harry Styless" },
+    {title: "Congratulations", artist:"Mac Miller"}
+  ]);
+
+  const [library, setLibrary] = useState([]);
+
+  const addToLibrary = (song) => {
+    setLibrary((prevLibrary) => [...prevLibrary,song])
   }
 
-  render  (){
+
+  useEffect(() => {
+    console.log("La Biblioteca esta fiuncionando correctamente", library);
+  }, [library]);
+
+
+
+
+
   return (
     <div className="App">
       <Header appName= "Songs App"></Header>
-      <Songs number="1" imagen="/download.jpeg" artist="Bad Bunny" nameSong="Un verano sin ti"></Songs>
-      <Songs number="2" imagen="/Harry Styles.jpeg" artist="Harry Styles" nameSong="Harry's House"></Songs>
-      <Songs number="3" imagen="/img3.jpeg" artist="Harry Styles" nameSong="Aperture"></Songs>
+      <SearchResults songs={searchResults} onAdd={addToLibrary}></SearchResults>
+      <Library songs={library}></Library>
     </div>
   );
-  }
-}
+};
 
 export default App;

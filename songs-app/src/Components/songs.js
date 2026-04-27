@@ -1,19 +1,14 @@
-import React, {Component} from "react";
+import React from "react";
 
-class Songs extends Component{
+const Song = ({title, artist, onAdd}) => {
    
-    render(){
+  
         return (
-            
-                <div className="canciones">
-                 <p>{this.props.number}</p>
-                 <img src={this.props.imagen} />
-                 <p>{this.props.nameSong}</p>
-                 <p>{this.props.artist}</p>
+                <div className="cancion">
+                        <p>{title} - {artist}</p>
+                        {onAdd && <button onClick={onAdd}>Agregar a la Biblioteca</button>}
                 </div>
-        
         )
-    }   
-}
+};
 
-export default Songs;
+export default Song;
