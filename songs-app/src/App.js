@@ -1,23 +1,21 @@
 import React, { useEffect, useState } from "react";
-import './App.css';
-import Header from './Components/header';
-import SearchResults from "./Components/results ";
-import Library from "./Components/library";
-
-
+import Header from "./Components/Header/header";
+import SearchResults from "./Components/Results/results ";
+import { Route, Routes } from "react-router-dom";
+import Library from "./Components/Library/library";
+import AlbumDetail from "./Components/Detalles /albumDetail";
+import { ThemeProvider } from "styled-components";
+import Theme from "./Theme";
+import GlobalStyles from "./Theme/globalStyle";
+import ContenedorPrincipal from "./styles";
 
 const App = () => {
 
-  const [searchResults, setSearchResults] = useState([
-    {title: "Imagine", artist: "John Lennon"},
-    {title: "As it Was", artist: "Harry Styless" },
-    {title: "Congratulations", artist:"Mac Miller"}
-  ]);
-
+  const [artist, setArtist] = useState("");
   const [library, setLibrary] = useState([]);
 
-  const addToLibrary = (song) => {
-    setLibrary((prevLibrary) => [...prevLibrary,song])
+  const addToLibrary = (album) => {
+    setLibrary((prevLibrary) => [...prevLibrary,album])
   }
 
 
@@ -26,15 +24,24 @@ const App = () => {
   }, [library]);
 
 
-
-
-
   return (
+    <ThemeProvider theme={Theme}>
+      <GlobalStyles></GlobalStyles>
     <div className="App">
-      <Header appName= "Songs App"></Header>
-      <SearchResults songs={searchResults} onAdd={addToLibrary}></SearchResults>
-      <Library songs={library}></Library>
+          <Header onSearch={setArtist}></Header> 
+
+        <ContenedorPrincipal>
+          <Routes>
+
+          <Route path="/" element={<SearchResults artist={artist} onAdd={addToLibrary}/>} />
+          <Route path="/song/:id" element={<AlbumDetail />}/>
+ 
+           </Routes>
+
+          <Library></Library>
+      </ContenedorPrincipal>  
     </div>
+    </ThemeProvider>
   );
 };
 
